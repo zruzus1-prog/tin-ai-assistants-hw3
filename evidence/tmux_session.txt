@@ -1,0 +1,39 @@
+Первый терминал подключён, сценарий запущен.
+$ tmux ls
+hw3: 1 windows (created Wed Dec  2 02:43:50 2026) (attached)
+$ tmux list-panes -F '#{pane_pid} #{pane_tty}'
+1375 /dev/pty0
+$ tmux list-clients -F '#{client_pid} #{client_tty}'
+1379 /dev/pty2
+
+Первый терминал и его клиент принудительно закрыты.
+$ tmux ls
+hw3: 1 windows (created Wed Dec  2 02:43:50 2026)
+$ tmux list-panes -F '#{pane_pid} #{pane_tty}'
+1375 /dev/pty0
+$ tmux list-clients -F '#{client_pid} #{client_tty}'
+(no attached clients)
+
+Подключились из второго терминала.
+$ tmux ls
+hw3: 1 windows (created Wed Dec  2 02:43:50 2026) (attached)
+$ tmux list-panes -F '#{pane_pid} #{pane_tty}'
+1375 /dev/pty0
+$ tmux list-clients -F '#{client_pid} #{client_tty}'
+1395 /dev/pty2
+
+Сценарий завершился с кодом 0.
+$ tmux ls
+hw3: 1 windows (created Wed Dec  2 02:43:50 2026)
+$ tmux list-panes -F '#{pane_pid} #{pane_tty}'
+1375 /dev/pty0
+$ tmux list-clients -F '#{client_pid} #{client_tty}'
+(no attached clients)
+
+$ tail scenario/journal.log
+2026-12-01 23:43:54 начало или продолжение сценария, модель deepseek-v4-flash/latest, раундов не больше 3
+2026-12-01 23:43:54 раунд 1: генератор начал
+2026-12-01 23:44:29 раунд 1: генератор закончил, записал bus/draft_1.json
+2026-12-01 23:44:29 раунд 1: критик начал
+2026-12-01 23:44:33 раунд 1: критик закончил, вердикт: принято
+2026-12-01 23:44:34 итог сценария: вердикт: принято после 1 раунд(а/ов)

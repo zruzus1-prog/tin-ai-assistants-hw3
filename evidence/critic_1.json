@@ -1,0 +1,82 @@
+{
+  "model": "deepseek-v4-flash/latest",
+  "prompt": "Проверь черновик bus/draft_1.json.",
+  "requests": [
+    {
+      "response_id": "chatcmpl-4dd8e137-c2af-46ad-93d3-ac6143dad996",
+      "prompt_tokens": 536,
+      "completion_tokens": 48,
+      "total_tokens": 584
+    },
+    {
+      "response_id": "chatcmpl-f407fbcc-0c4f-41be-a5c4-eae2ee98c545",
+      "prompt_tokens": 788,
+      "completion_tokens": 268,
+      "total_tokens": 1056
+    }
+  ],
+  "calls": [
+    {
+      "tool": "verify_tin_summary",
+      "module": "tin-summary",
+      "arguments": {
+        "summary_path": "bus/draft_1.json"
+      },
+      "call_id": "call-d8419d80-7096-415c-bc20-884525f4dc67",
+      "result": {
+        "ok": true,
+        "issues": [],
+        "expected": {
+          "total_rows": 27,
+          "analysis_ready": 18,
+          "pulse_energy": [
+            {
+              "id": "A-07",
+              "page": 2,
+              "kind": "range",
+              "values": [
+                "10",
+                "100"
+              ],
+              "unit": "uJ"
+            },
+            {
+              "id": "A-08",
+              "page": 8,
+              "kind": "range",
+              "values": [
+                "10000",
+                "100000"
+              ],
+              "unit": "uJ"
+            }
+          ],
+          "fragment_diameter": [
+            {
+              "id": "F-02",
+              "page": 3,
+              "kind": "exact",
+              "values": [
+                "4"
+              ],
+              "unit": "nm"
+            },
+            {
+              "id": "F-06",
+              "page": 5,
+              "kind": "approximate",
+              "values": [
+                "5"
+              ],
+              "unit": "nm"
+            }
+          ],
+          "not_reported": [
+            "F-00"
+          ]
+        }
+      }
+    }
+  ],
+  "answer": "ВЕРДИКТ: принято\n\nПроверка `bus/draft_1.json` выполнена инструментом сверки с эталонной таблицей; расхождений не обнаружено (`ok: true`, список `issues` пуст). Сверены:\n\n- **Число записей**: всего 27 строк, из них 18 в статусе analysis_ready — совпадает с эталоном.\n- **Диапазоны энергии импульса**: A-07 (стр. 2, 10–100 мкДж) и A-08 (стр. 8, 10 000–100 000 мкДж) — соответствуют эталону.\n- **Диаметр фрагмента**: F-02 (стр. 3, точное значение 4 нм) и F-06 (стр. 5, приближённо 5 нм) — соответствуют эталону.\n- **Пропуски/неуказанные данные**: F-00 отмечен как «не приводится» — как в эталоне.\n\nФайл не редактировался. Замечаний и предписаний по исправлению нет."
+}

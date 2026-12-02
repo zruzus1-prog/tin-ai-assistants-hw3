@@ -1,0 +1,12 @@
+{
+  "model": "deepseek-v4-flash/latest",
+  "requests": [
+    {
+      "response_id": "chatcmpl-80ffa118-4a03-4758-b9bd-ae4e3563269e",
+      "prompt_tokens": 1581,
+      "completion_tokens": 4022,
+      "total_tokens": 5603
+    }
+  ],
+  "answer": "{\n  \"total_rows\": 27,\n  \"analysis_ready\": 18,\n  \"pulse_energy\": [\n    {\n      \"id\": \"A-07\",\n      \"page\": 2,\n      \"kind\": \"range\",\n      \"values\": [\"10\", \"100\"],\n      \"unit\": \"uJ\"\n    },\n    {\n      \"id\": \"A-08\",\n      \"page\": 8,\n      \"kind\": \"range\",\n      \"values\": [\"10000\", \"100000\"],\n      \"unit\": \"uJ\"\n    }\n  ],\n  \"fragment_diameter\": [\n    {\n      \"id\": \"F-02\",\n      \"page\": 3,\n      \"kind\": \"exact\",\n      \"values\": [\"4\"],\n      \"unit\": \"nm\"\n    },\n    {\n      \"id\": \"F-06\",\n      \"page\": 5,\n      \"kind\": \"approximate\",\n      \"values\": [\"5\"],\n      \"unit\": \"nm\"\n    }\n  ],\n  \"not_reported\": [\"F-00\"]\n}"
+}

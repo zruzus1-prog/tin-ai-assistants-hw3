@@ -1,0 +1,13 @@
+{
+  "total_rows": 27,
+  "analysis_ready": 18,
+  "pulse_energy": [
+    {"id": "A-07", "page": 2, "kind": "range", "values": ["10", "100"], "unit": "uJ"},
+    {"id": "A-08", "page": 8, "kind": "range", "values": ["10", "100"], "unit": "uJ"}
+  ],
+  "fragment_diameter": [
+    {"id": "F-02", "page": 3, "kind": "exact", "values": ["4"], "unit": "nm"},
+    {"id": "F-06", "page": 5, "kind": "approximate", "values": ["5"], "unit": "nm"}
+  ],
+  "not_reported": ["F-00"]
+}

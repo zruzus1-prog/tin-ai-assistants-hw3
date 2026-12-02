@@ -1,0 +1,5 @@
+* text=auto eol=lf
+data/** -text !eol
+data/pages/*.txt -whitespace
+bus/** -text !eol
+check_hw3.py -text !eol
